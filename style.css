@@ -1,0 +1,213 @@
+/* --- PALETA DE CORES E VARIÁVEIS KAWAII --- */
+:root {
+    --bg-color: #fff0f5;       /* Lavender Blush (um rosa bem clarinho e acolhedor) */
+    --card-back: #ffb7c5;      /* Rosa Pastel Cherry Blossom */
+    --card-front: #ffffff;     /* Branco puro para destacar os ícones */
+    --accent-color: #ff8fa3;   /* Rosa chiclete suave para títulos e botões */
+    --accent-hover: #ff758f;   /* Rosa um pouquinho mais escuro para o hover */
+    --text-dark: #6c5a62;      /* Marrom arroxeado suave (evita o preto pesado) */
+    --text-muted: #a39399;     /* Versão mais clara do marrom para subtítulos */
+    --border-radius-lg: 24px;  /* Bordas super arredondadas para tudo parecer fofo */
+    --border-radius-sm: 16px;
+    --font-kawaii: 'Comic Sans MS', 'Fredoka One', 'Nunito', sans-serif;
+}
+
+/* --- ESTILO GERAL --- */
+body {
+    font-family: var(--font-kawaii);
+    background-color: var(--bg-color);
+    background-image: 
+        radial-gradient(#ffe3e8 20%, transparent 20%),
+        radial-gradient(#ffe3e8 20%, transparent 20%);
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px; /* Estampa sutil de bolinhas de fundo */
+    color: var(--text-dark);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    margin: 0;
+    color: var(--accent-color);
+    font-size: 2.8rem;
+    text-shadow: 2px 2px 0px #ffffff, 4px 4px 0px rgba(255, 143, 163, 0.2);
+}
+
+header p {
+    margin: 8px 0 0 0;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* --- TABULEIRO DO JOGO --- */
+.game-container {
+    perspective: 1000px;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 20px;
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 12px 24px rgba(255, 183, 197, 0.3);
+    backdrop-filter: blur(5px); /* Efeito de vidro esfumaçado */
+}
+
+.memory-game {
+    width: 440px;
+    height: 440px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* --- AS CARTAS --- */
+.memory-card {
+    width: calc(25% - 9px);
+    height: calc(25% - 9px);
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Animação "bouncy" fofa */
+    cursor: pointer;
+    border-radius: var(--border-radius-sm);
+    box-shadow: 0 6px 0px rgba(255, 183, 197, 0.4); /* Sombra estilo 3D de joguinho */
+}
+
+.memory-card:active {
+    transform: scale(0.92);
+}
+
+.memory-card.flip {
+    transform: rotateY(180deg);
+}
+
+.front-face,
+.back-face {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    border-radius: var(--border-radius-sm);
+    backface-visibility: hidden;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+    border: 4px solid #ffffff; /* Bordinha branca de adesivo */
+}
+
+/* Verso da carta (Coraçãozinho brilhando) */
+.back-face {
+    background-color: var(--card-back);
+    color: white;
+    font-size: 2.2rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Frente da carta (Onde aparecem os emojis/fotos) */
+.front-face {
+    background: var(--card-front);
+    transform: rotateY(180deg);
+}
+
+/* Estilização interna do emoji para ele flutuar fofo */
+.front-face::after {
+    content: attr(data-icon);
+    font-size: 2.6rem;
+    animation: float 3s ease-in-out infinite alternate;
+}
+
+/* --- POP-UP DO AMOR KAWAII --- */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(108, 90, 98, 0.3); /* Escurece com o marrom suave */
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    z-index: 10;
+}
+
+.popup-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.popup-content {
+    background-color: #ffffff;
+    padding: 35px;
+    border-radius: var(--border-radius-lg);
+    text-align: center;
+    max-width: 380px;
+    width: 85%;
+    border: 6px solid var(--card-back); /* Borda grossa e fofa */
+    box-shadow: 0 20px 0px rgba(255, 183, 197, 0.2);
+    transform: scale(0.5) rotate(-5deg);
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.popup-overlay.show .popup-content {
+    transform: scale(1) rotate(0deg);
+}
+
+.popup-content h2 {
+    color: var(--accent-color);
+    margin-top: 0;
+    font-size: 2.3rem;
+    text-shadow: 2px 2px 0px #fff0f5;
+}
+
+.popup-content p {
+    color: var(--text-dark);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+/* --- BOTÃO KAWAII --- */
+.popup-btn {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    font-family: var(--font-kawaii);
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 5px 0px var(--accent-hover); /* Efeito 3D no botão */
+    transition: all 0.2s ease;
+    position: relative;
+    top: 0;
+}
+
+.popup-btn:hover {
+    background-color: var(--accent-hover);
+    top: 2px;
+    box-shadow: 0 3px 0px var(--accent-hover);
+}
+
+.popup-btn:active {
+    top: 5px;
+    box-shadow: 0 0px 0px var(--accent-hover);
+}
+
+/* --- ANIMAÇÃO EXTRAs --- */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-4px); }
+}
